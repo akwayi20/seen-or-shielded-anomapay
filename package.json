@@ -1,0 +1,1 @@
+{"description":"EN/FR interactive AnomaPay privacy tutor for BNB Chain users. Educational, synthetic data only, no wallet.","license":"MIT","name":"seen-or-shielded-anomapay-privacy-tutor","private":true,"scripts":{"serve":"python3 -m http.server 8000","test":"node --test tests/*.test.js"},"version":"1.0.0"}

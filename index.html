@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Seen or Shielded? — EN/FR interactive AnomaPay privacy tutor for BNB Chain users. Synthetic demo data only, no wallet, works offline.">
+<title>Seen or Shielded? · AnomaPay Privacy Tutor</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">◐</span>
+    <div><strong data-i18n="heroTitle">Seen or Shielded?</strong>
+    <span data-i18n="tagline">An AnomaPay privacy tutor for BNB Chain users</span></div>
+  </div>
+  <div class="lang" role="group" aria-label="Language / Langue">
+    <button type="button" id="lang-en" aria-pressed="true">EN</button>
+    <button type="button" id="lang-fr" aria-pressed="false">FR</button>
+  </div>
+</header>
+<nav class="nav" aria-label="Sections">
+  <a href="#simulator" data-i18n="navSim">Simulator</a>
+  <a href="#matrix" data-i18n="navMatrix">Reveal matrix</a>
+  <a href="#flow" data-i18n="navFlow">How AnomaPay works</a>
+  <a href="#disclosure" data-i18n="navDisclosure">Selective disclosure</a>
+  <a href="#quiz" data-i18n="navQuiz">Quiz</a>
+  <a href="#scams" data-i18n="navScams">Scam red flags</a>
+  <a href="#glossary" data-i18n="navGlossary">Glossary</a>
+</nav>
+<main id="main">
+  <section class="hero">
+    <p class="badge" data-i18n="badgeDemo">Educational demo · No wallet · No real funds · Works offline</p>
+    <h1 data-i18n="heroTitle">Seen or Shielded?</h1>
+    <p class="lede" data-i18n="heroSub"></p>
+    <p class="cta"><a class="btn" href="#simulator" data-i18n="heroCtaSim">Try the simulator</a>
+    <a class="btn btn-ghost" href="#quiz" data-i18n="heroCtaQuiz">Take the quiz</a></p>
+  </section>
+
+  <section id="simulator" class="card">
+    <h2 data-i18n="simTitle"></h2>
+    <p data-i18n="simIntro"></p>
+    <div class="toggle" role="group" aria-label="Mode">
+      <button type="button" id="mode-public" aria-pressed="true" data-i18n="modePublic">Public transfer</button>
+      <button type="button" id="mode-shielded" aria-pressed="false" data-i18n="modeShielded">Shielded (AnomaPay-style)</button>
+    </div>
+    <h3 data-i18n="observerSees"></h3>
+    <ul id="sim-rows" class="sim-rows"></ul>
+    <div class="meter-wrap">
+      <span data-i18n="exposure"></span>: <strong id="exposure-score">100%</strong>
+      <div class="meter" role="img" aria-label="exposure"><div id="exposure-bar"></div></div>
+      <small data-i18n="exposureNote"></small>
+    </div>
+    <p class="note" data-i18n="poolNote"></p>
+  </section>
+
+  <section id="matrix" class="card">
+    <h2 data-i18n="matrixTitle"></h2>
+    <p data-i18n="matrixIntro"></p>
+    <div class="table-wrap"><table id="matrix-table"></table></div>
+  </section>
+
+  <section id="flow" class="card">
+    <h2 data-i18n="flowTitle"></h2>
+    <p data-i18n="flowIntro"></p>
+    <ol class="flow">
+      <li><h3 data-i18n="flow1Title"></h3><p data-i18n="flow1"></p></li>
+      <li><h3 data-i18n="flow2Title"></h3><p data-i18n="flow2"></p></li>
+      <li><h3 data-i18n="flow3Title"></h3><p data-i18n="flow3"></p></li>
+      <li><h3 data-i18n="flow4Title"></h3><p data-i18n="flow4"></p></li>
+    </ol>
+    <p class="note" data-i18n="flowNote"></p>
+  </section>
+
+  <section id="disclosure" class="card">
+    <h2 data-i18n="discTitle"></h2>
+    <p data-i18n="discIntro"></p>
+    <label for="audience" data-i18n="discAudience"></label>
+    <select id="audience"></select>
+    <fieldset><legend data-i18n="discShare"></legend><div id="share-items"></div></fieldset>
+    <p><button type="button" class="btn" id="disc-recommend" data-i18n="discRecommend"></button></p>
+    <div class="result" aria-live="polite">
+      <h3 data-i18n="discResult"></h3>
+      <p><strong id="disc-level"></strong></p>
+      <ul id="disc-warnings"></ul>
+    </div>
+  </section>
+
+  <section id="quiz" class="card">
+    <h2 data-i18n="quizTitle"></h2>
+    <p data-i18n="quizIntro"></p>
+    <form id="quiz-form"><div id="quiz-items"></div>
+      <p class="cta"><button type="submit" class="btn" data-i18n="quizCheck"></button>
+      <button type="button" class="btn btn-ghost" id="quiz-reset" data-i18n="quizReset"></button></p>
+    </form>
+    <div id="quiz-result" class="result" aria-live="polite"></div>
+  </section>
+
+  <section id="scams" class="card">
+    <h2 data-i18n="scamTitle"></h2>
+    <p data-i18n="scamIntro"></p>
+    <ul id="scam-list" class="scams"></ul>
+  </section>
+
+  <section id="glossary" class="card">
+    <h2 data-i18n="glossaryTitle"></h2>
+    <dl id="glossary-list"></dl>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="sourcesTitle"></h2>
+    <p data-i18n="sourcesIntro"></p>
+    <ul class="sources">
+      <li><a href="https://docs.anoma.net/anoma-pay-introduction">AnomaPay documentation — Introduction</a></li>
+      <li><a href="https://docs.anoma.net/anoma-pay-architecture">AnomaPay documentation — Architecture Overview</a></li>
+      <li><a href="https://www.bnbchain.org/en/blog/introducing-the-bnb-chain-privacy-hackathon-with-65-000-in-base-prizes">BNB Chain — Privacy Hackathon announcement</a></li>
+      <li><a href="https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon">HackQuest — BNB Privacy Hackathon</a></li>
+    </ul>
+  </section>
+</main>
+<footer data-i18n="footer"></footer>
+<script src="assets/logic.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
